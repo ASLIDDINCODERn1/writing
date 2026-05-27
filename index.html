@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Writing Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Inter:wght@400;500;600;700&family=Lora:wght@400;600&family=Merriweather:wght@400;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@500;700&family=Roboto+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="editor-shell">
+      <section class="topbar" aria-label="Writing controls">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <div>
+            <h1>Writing Studio</h1>
+            <p>Upload image, write 150+ words, download clean files.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle light or dark theme">
+            <i data-lucide="sun"></i>
+          </button>
+          <div class="menu-wrap">
+            <button class="icon-button" id="settingsToggle" type="button" aria-label="Open writing settings" aria-expanded="false">
+              <i data-lucide="settings"></i>
+            </button>
+            <div class="popover settings-popover" id="settingsMenu" role="dialog" aria-label="Writing settings">
+              <label>
+                <span>Font</span>
+                <select id="fontSelect">
+                  <optgroup label="Modern">
+                    <option value="'Inter', system-ui, sans-serif">Inter</option>
+                    <option value="Arial, Helvetica, sans-serif">Arial</option>
+                    <option value="'Montserrat', Arial, sans-serif">Montserrat</option>
+                    <option value="Verdana, Geneva, sans-serif">Verdana</option>
+                    <option value="Tahoma, Geneva, sans-serif">Tahoma</option>
+                  </optgroup>
+                  <optgroup label="Serif">
+                    <option value="'Lora', Georgia, serif">Lora</option>
+                    <option value="Georgia, serif">Georgia</option>
+                    <option value="'Merriweather', Georgia, serif">Merriweather</option>
+                    <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+                    <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                    <option value="'Palatino Linotype', Palatino, serif">Palatino</option>
+                  </optgroup>
+                  <optgroup label="Mono / Display">
+                    <option value="'Roboto Mono', 'Courier New', monospace">Roboto Mono</option>
+                    <option value="'Courier New', Courier, monospace">Courier New</option>
+                    <option value="Impact, Haettenschweiler, sans-serif">Impact</option>
+                    <option value="'Comic Sans MS', cursive">Comic Sans</option>
+                    <option value="'Caveat', cursive">Caveat</option>
+                  </optgroup>
+                </select>
+              </label>
+
+              <label>
+                <span>Text size</span>
+                <div class="range-row">
+                  <input id="sizeRange" type="range" min="16" max="34" value="20" />
+                  <output id="sizeValue">20px</output>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="menu-wrap">
+            <button class="icon-button primary-icon" id="downloadToggle" type="button" aria-label="Open downloads" aria-expanded="false">
+              <i data-lucide="download"></i>
+            </button>
+            <div class="popover download-popover" id="downloadMenu" role="menu" aria-label="Download options">
+              <button class="format-option pdf" type="button" data-download="pdf" role="menuitem">
+                <span class="format-icon">PDF</span>
+                <span>
+                  <strong>PDF</strong>
+                  <small>Print ready</small>
+                </span>
+              </button>
+              <button class="format-option docx" type="button" data-download="docx" role="menuitem">
+                <span class="format-icon">DOC</span>
+                <span>
+                  <strong>DOCX</strong>
+                  <small>Word file</small>
+                </span>
+              </button>
+              <button class="format-option txt" type="button" data-download="txt" role="menuitem">
+                <span class="format-icon">TXT</span>
+                <span>
+                  <strong>TXT</strong>
+                  <small>Plain text</small>
+                </span>
+              </button>
+              <button class="format-option png" type="button" data-download="png" role="menuitem">
+                <span class="format-icon">PNG</span>
+                <span>
+                  <strong>PNG</strong>
+                  <small>Image card</small>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="editor-body">
+        <section class="canvas-panel" aria-label="Document workspace">
+          <section class="workspace">
+            <article class="document-page">
+              <aside class="image-pane" aria-label="Image side">
+                <label class="dropzone" id="dropzone" for="imageInput">
+                  <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" />
+                  <span class="drop-icon"><i data-lucide="image-plus"></i></span>
+                  <strong>Add image</strong>
+                  <span>Upload or drag a PNG, JPG, or WebP.</span>
+                </label>
+
+                <div class="image-preview" id="imagePreview" aria-live="polite">
+                  <div class="empty-preview">
+                    <i data-lucide="sparkles"></i>
+                    <p>Your image will fill this side of the document.</p>
+                  </div>
+                </div>
+
+                <button class="ghost-button" id="removeImage" type="button">
+                  <i data-lucide="trash-2"></i>
+                  Remove image
+                </button>
+              </aside>
+
+              <section class="writing-pane" aria-label="Writing side">
+                <label class="title-field">
+                  <span>Title</span>
+                  <input id="titleInput" maxlength="80" placeholder="Untitled" />
+                </label>
+
+                <label class="editor-wrap">
+                  <span>Writing</span>
+                  <textarea
+                    id="writer"
+                    rows="12"
+                    placeholder="Start typing or write at least 150 words..."
+                    spellcheck="true"
+                  ></textarea>
+                </label>
+              </section>
+            </article>
+          </section>
+        </section>
+      </div>
+
+      <footer class="bottom-bar">
+        <div class="status-row">
+          <span id="wordCount">0 / 150 words</span>
+          <span id="saveStatus">Ready</span>
+        </div>
+      </footer>
+
+      <section class="export-stage" aria-hidden="true">
+        <article id="exportSurface">
+          <div id="exportImage"></div>
+          <div id="exportText">
+            <h2 id="exportTitle">Untitled</h2>
+            <p id="exportBody">Your writing will appear here.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
